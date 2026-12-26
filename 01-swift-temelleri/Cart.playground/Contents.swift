@@ -31,6 +31,10 @@ class Cart {
        return products.first(where: { $0.name.contains(name) })
     }
     
+    func find(search name: String)->Product?{
+       return products.first(where: { $0.name.contains(name) })
+    }
+    
     func filter(where: @escaping (String)->Void){
         
     }
@@ -57,6 +61,7 @@ print(search_product ?? "Bulunamadı")
 cart_1.find(_name: "asd")
 cart_1.find("asd")
 cart_1.find(name: "asd")
+cart_1.find(search: "asd")
 // filtrelemeyi yapamadım
 
 let cart_2 = cart_1
