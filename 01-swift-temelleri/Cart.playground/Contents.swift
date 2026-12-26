@@ -19,8 +19,16 @@ class Cart {
         products.reduce(0) { $0 + $1.finalPrice }
     }
     
-    func find(_name:String)->Product?{
+    func find(_name: String)->Product?{
        return products.first(where: { $0.name.contains(_name) })
+    }
+    
+    func find(_ name: String)->Product?{
+       return products.first(where: { $0.name.contains(name) })
+    }
+    
+    func find(name: String)->Product?{
+       return products.first(where: { $0.name.contains(name) })
     }
     
     func filter(where: @escaping (String)->Void){
@@ -43,9 +51,12 @@ print(product_2.finalPrice)
 print(product_3.finalPrice)
 
 print(cart_1.total())
-var search_product=cart_1.find(_name: "Kamera")
+var search_product=cart_1.find(name: "Kamera")
 print(search_product ?? "Bulunamadı")
 
+cart_1.find(_name: "asd")
+cart_1.find("asd")
+cart_1.find(name: "asd")
 // filtrelemeyi yapamadım
 
 let cart_2 = cart_1
